@@ -1,0 +1,8 @@
+{
+  "query": "CREATE TABLE IF NOT EXISTS `orders` (\n  `id` int AUTO_INCREMENT PRIMARY KEY,\n  `stripeSessionId` varchar(255) NOT NULL UNIQUE,\n  `stripePaymentIntentId` varchar(255),\n  `customerEmail` varchar(320) NOT NULL,\n  `customerName` varchar(255) NOT NULL DEFAULT '',\n  `shippingAddress` text,\n  `items` text NOT NULL DEFAULT '[]',\n  `totalCents` int NOT NULL DEFAULT 0,\n  `status` enum('pending','paid','printed','shipped') NOT NULL DEFAULT 'pending',\n  `createdAt` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  `updatedAt` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP\n);",
+  "command": "mysql --batch --raw --column-names --default-character-set=utf8mb4 --host gateway04.us-east-1.prod.aws.tidbcloud.com --port 4000 --user 2vHyHTajEYPgkb6.2953387169f4 --database ZwswhvHgVgwbEQtPB3Ag8z --execute CREATE TABLE IF NOT EXISTS `orders` (\n  `id` int AUTO_INCREMENT PRIMARY KEY,\n  `stripeSessionId` varchar(255) NOT NULL UNIQUE,\n  `stripePaymentIntentId` varchar(255),\n  `customerEmail` varchar(320) NOT NULL,\n  `customerName` varchar(255) NOT NULL DEFAULT '',\n  `shippingAddress` text,\n  `items` text NOT NULL DEFAULT '[]',\n  `totalCents` int NOT NULL DEFAULT 0,\n  `status` enum('pending','paid','printed','shipped') NOT NULL DEFAULT 'pending',\n  `createdAt` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  `updatedAt` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP\n);",
+  "returncode": 1,
+  "logs": [
+    "ERROR 1101 (42000) at line 1: BLOB/TEXT/JSON column 'items' can't have a default value"
+  ]
+}
